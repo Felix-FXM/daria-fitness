@@ -1,0 +1,223 @@
+
+.nutrition-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 20px;
+}
+
+.nutrition-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.nutrition-heading h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  margin: 8px 0;
+}
+
+.nutrition-heading p {
+  color: rgba(235, 243, 255, 0.65);
+}
+
+.nutrition-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.nutrition-stat,
+.macro-card {
+  padding: 20px;
+}
+
+.nutrition-stat > span,
+.macro-card > span {
+  color: rgba(235, 243, 255, 0.7);
+  font-size: 13px;
+}
+
+.nutrition-stat h2 {
+  margin: 12px 0;
+  font-size: 25px;
+}
+
+.nutrition-stat small {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.nutrition-progress,
+.progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.nutrition-progress div,
+.progress div {
+  height: 100%;
+  border-radius: inherit;
+  background: #9dc9f4;
+  transition: width 0.3s ease;
+}
+
+.macro-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.macro-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.macro-card strong {
+  font-size: 23px;
+}
+
+.nutrition-form {
+  padding: 22px;
+}
+
+.nutrition-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.nutrition-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: rgba(240, 245, 251, 0.85);
+  font-size: 13px;
+}
+
+.nutrition-form input,
+.nutrition-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  color: #f0f5fb;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(220, 238, 255, 0.18);
+  border-radius: 12px;
+  outline: none;
+  font: inherit;
+}
+
+.nutrition-form select option {
+  color: #172435;
+}
+
+.nutrition-form input:focus,
+.nutrition-form select:focus {
+  border-color: rgba(157, 201, 244, 0.8);
+}
+
+.nutrition-input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.nutrition-add-button {
+  padding: 14px;
+  color: #102033;
+  background: #c2dcf5;
+  border: none;
+  border-radius: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.meal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nutrition-empty,
+.meal-item {
+  padding: 18px;
+}
+
+.nutrition-empty p {
+  margin: 8px 0 0;
+  color: rgba(235, 243, 255, 0.65);
+}
+
+.meal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.meal-information {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.meal-information > span {
+  color: #b7d6f5;
+  font-size: 12px;
+}
+
+.meal-information strong {
+  overflow-wrap: anywhere;
+}
+
+.meal-information small {
+  color: rgba(235, 243, 255, 0.65);
+}
+
+.meal-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.meal-actions button {
+  color: rgba(255, 190, 190, 0.9);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .nutrition-page {
+    padding-top: 16px;
+    gap: 16px;
+  }
+
+  .nutrition-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .nutrition-stat,
+  .macro-card,
+  .nutrition-form {
+    padding: 16px;
+  }
+
+  .nutrition-stat h2 {
+    font-size: 23px;
+  }
+
+  .meal-item {
+    align-items: flex-start;
+  }
+}

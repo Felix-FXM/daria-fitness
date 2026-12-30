@@ -1,0 +1,161 @@
+.tabbar { display: none; }
+
+@media (max-width: 650px) {
+  aside.sidebar.glass-panel, .topbar { display: none !important; }
+
+  .app > nav.tabbar {
+    display: block;
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 100;
+    height: 68px;
+  }
+  .tabbar-glass.glass-panel {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: rgba(20, 28, 42, 0.28);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    backdrop-filter: blur(10px) saturate(180%);
+  }
+  .tabbar-track {
+    position: absolute;
+    inset: 4px;
+    display: flex;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .tab {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  .tab-icon { font-size: 22px; line-height: 26px; }
+  .tab { -webkit-tap-highlight-color: transparent; }
+  .tab:focus { outline: none; }
+  .tab:focus-visible { outline: 2px solid #9fdcff; border-radius: 999px; }
+  .tab-base { display: flex; flex: 1; position: relative; z-index: 1; }
+  .lens-row .tab { color: #9fdcff; text-shadow: none; }
+  .tab-base .tab.selected { color: #9fdcff; }
+
+  /* --pos ist die Schieberposition (0 bis 3) und wird animiert */
+  .tabbar-track { transition: --pos 0.45s cubic-bezier(0.3, 1.2, 0.4, 1); }
+  .tabbar-track[data-dragging] { transition: none; }
+
+  /* Unter der Linse die normalen Icons ausblenden, damit nichts doppelt ist */
+  .tabbar-track[data-lens] .tab-base {
+    --a: calc(var(--pos) * 25% - 2%);
+    --b: calc(var(--pos) * 25% + 27%);
+    -webkit-mask-image: linear-gradient(90deg, #000 var(--a), transparent var(--a), transparent var(--b), #000 var(--b));
+    mask-image: linear-gradient(90deg, #000 var(--a), transparent var(--a), transparent var(--b), #000 var(--b));
+  }
+
+  .tab-slider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--pos) * 25%);
+    width: 25%;
+    pointer-events: none;
+  }
+  .lens-window {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(5, 10, 22, 0.3);
+    transition: inset 0.25s, background 0.25s, box-shadow 0.25s;
+  }
+  .lens-warp { position: absolute; inset: 0; }
+  .lens-zoom { position: absolute; inset: 0; opacity: 0; }
+  [data-lens] .lens-warp { filter: url(#lens-warp); }
+  .lens-row {
+    display: flex;
+    width: 400%;
+    height: 100%;
+    color: #9fdcff;
+    transform: translateX(calc(var(--pos) * -25%));
+  }
+  .lens-glass.glass-panel {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    box-shadow: none;
+    opacity: 0;
+  }
+  .lens-glass.glass-panel::before,
+  .lens-glass.glass-panel::after { display: none; }
+
+  /* Klare Linse während der Bewegung */
+  [data-lens] .tab-slider { z-index: 2; }
+  [data-lens] .lens-window {
+    inset: -11px -6px;
+    background: transparent;
+    box-shadow:
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.55),
+      inset 1px 1px 2px rgba(255, 255, 255, 0.6),
+      inset 5px 0 6px -5px rgba(90, 220, 255, 0.9),
+      inset -5px 0 6px -5px rgba(255, 90, 200, 0.9),
+      inset 0 -5px 6px -5px rgba(255, 220, 80, 0.9),
+      0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+  [data-lens] .lens-zoom { opacity: 1; inset: 11px 6px; transform: scale(1.22); }
+  [data-lens] .lens-glass.glass-panel { opacity: 1; }
+}
+
+@property --pos {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+
+/* iOS Safari lens fallback: a dimensional optical capsule. The SVG filter is
+   retained for browsers that support it, while this treatment guarantees a
+   convincing glass response on WebKit during touch interaction. */
+.liquid-glass-safari .tabbar-glass.glass-panel {
+  background: rgba(42, 57, 78, .32);
+  -webkit-backdrop-filter: blur(22px) saturate(205%) brightness(1.1);
+  backdrop-filter: blur(22px) saturate(205%) brightness(1.1);
+}
+
+@media (max-width: 650px) {
+  .liquid-glass-safari .lens-window {
+    background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(160,195,235,.10) 42%, rgba(20,35,60,.18));
+    border: 1px solid rgba(255,255,255,.38);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.72),
+      inset 0 -1px 2px rgba(255,255,255,.20),
+      inset 5px 0 12px -8px rgba(100,220,255,.85),
+      inset -5px 0 12px -8px rgba(255,110,205,.82),
+      0 7px 22px rgba(0,0,0,.24);
+  }
+  .liquid-glass-safari [data-lens] .lens-warp { filter: none; }
+  .liquid-glass-safari [data-lens] .lens-window {
+    background: linear-gradient(145deg, rgba(255,255,255,.34), rgba(170,205,245,.16) 45%, rgba(20,35,60,.12));
+  }
+  .liquid-glass-safari [data-lens] .lens-window::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(110deg, rgba(255,255,255,.30), transparent 36%, transparent 65%, rgba(255,255,255,.12));
+  }
+}
